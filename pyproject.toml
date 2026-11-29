@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tiviss"
 version = "0.2.0"
-description = "Though I'm Vanquished, I'm Still Stronger - an independent AI agent of the R.I.S.A.R.M.S. ecosystem"
+description = "T.I.V.I.S.S. security subsystem - fail-closed policy, capability tokens and a local PDP for R.I.S.A.R.M.S."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Kishir298" }]
-keywords = ["agent", "ai", "risarms", "handover", "identity"]
+keywords = ["security", "policy", "pdp", "risarms"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -23,16 +23,16 @@ dev = [
     "ruff",
 ]
 
-[project.scripts]
-tiviss = "tiviss.cli.main:main"
 
-[tool.setuptools.packages.find]
-include = ["tiviss*", "tiviss.*"]
+[tool.setuptools]
+# The legacy AI agent package was retired in 2026-11-28; this distribution
+# remains as the umbrella for the four security distributions below.
+packages = []
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["security/protocol/tests", "security/ipc/tests", "security/host/tests", "security/client/tests"]
 pythonpath = [".", "security/protocol", "security/ipc", "security/host", "security/client"]
-addopts = "-ra"
+addopts = "-ra --import-mode=importlib"
 
 [tool.ruff]
 line-length = 88

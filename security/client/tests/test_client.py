@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from fake import fake_server
 from tiviss_security_host import PDPServer, PolicyEngine
 from tiviss_security_ipc import IPCError
 from tiviss_security_protocol import (
@@ -15,8 +16,6 @@ from tiviss_security_protocol import (
 )
 
 from tiviss_security_client import PDPError, SecurityClient
-
-from .fake import fake_server
 
 
 def decide_request(action: str = "memory.store") -> DecisionRequest:
